@@ -1,0 +1,233 @@
+:root{
+  --peach: #d17059;
+  --yellow: #e7c725;
+  --dark-red: #60060a;
+  --light-red: #a31d14;
+  --dark-blue: #0d0f1b;
+  --grey: #080808;
+  --black-bg: #1b1b1b;
+  --balck: #090909;
+  --white: #d7d8d3;
+}
+
+@font-face {
+  font-family: 'digital-7';
+  src: url('digital-7.regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+body{
+  font-family: "Bebas Neue", sans-serif;
+  background-color: var(--dark-red);
+}
+
+.score-board{
+  letter-spacing: 5px;
+  color: var(--white);
+  text-align: center;
+  font-size: 60px;
+  font-weight: 700;
+}
+
+.mini-container{
+  background-color: var(--balck);
+  width: 500px;
+  margin: 0 auto;
+  border: 6px ridge var(--grey);
+  border-radius: 20px;
+  padding: 75px 50px;
+}
+
+.teams{
+  background-color: #160300;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 20px 25px;
+  border: 6px ridge #270a05;
+  border-radius: 20px;
+  padding: 0px 15px;
+  font-size: 25px;
+  letter-spacing: 2px;
+  line-height: 0;
+}
+
+.team-a{
+  color: var(--yellow);
+}
+
+.team-b{
+  color: var(--white);
+}
+
+.scores{
+  background-color: var(--dark-red);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 30px;
+  border: 6px ridge #080808;
+  border-radius: 20px;
+  padding: 5px 20px;
+  font-size: 45px;
+  letter-spacing: 5px;
+  line-height: 0;
+}
+
+.team-a-score,
+.team-b-score{
+  font-family: 'digital-7';
+  text-align: center;
+  background-color: var(--dark-blue);
+  border: 3px ridge black;
+  border-radius: 20px;
+  padding: 80px 20px;
+  width: 120px;
+  margin: 50px auto 20px;
+}
+
+/* The buttons should have this oval shape below the scores, 
+    Glow on hover,
+    good clicking effects*/
+
+#team-a button,
+#team-b button{
+  background: transparent;
+  color: var(--light-red);
+  display: inline;
+  margin: 0px 5px 20px;
+  padding: 12px;
+  border: 1px solid var(--light-red);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease;
+}
+
+:is(#team-a button,
+#team-b button):hover{
+  transform: scale(1.2);
+  color: var(--dark-red);
+  background-color: var(--light-red);
+  box-shadow: 0 0 20px #c92014;
+}
+
+:is(#team-a button,
+#team-b button):active{
+  transform: translateY(5px);
+  box-shadow: 0 0 0 #c92014;
+}
+
+.reset button{
+  position: relative;
+  overflow: hidden;
+  font-size: 20px;
+  color: var(--dark-red);
+  margin: 50px auto 10px;
+  display: block;
+  padding: 20px 60px;
+  width: 440px;
+  background-color: transparent;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: 
+    transform 0.2s ease, 
+    box-shadow 0.2s ease,  
+    background-color 0.2s ease;
+}
+
+.reset button:hover{
+  transform: scale(1.1);
+  background-color: var(--black-bg);
+  color: var(--light-red);
+  box-shadow: 0 0 10px #313030;
+}
+
+.reset button:active{
+  transform: translateY(5px);
+  box-shadow: 0 0 0 #313030;
+}
+
+.reset span{
+  position: relative;
+  z-index: 1;
+}
+
+/* The moving spotlight layer */
+.reset button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Radial gradient centered on the JS-updated coordinates */
+  background: radial-gradient(
+    circle 70px at var(--x, -100px) var(--y, -100px),
+    #ffffff27,
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none; /* Prevents the glow from blocking clicks */
+}
+
+/* Reveal the glow only while hovering */
+.reset button:hover::before {
+  opacity: 1;
+}
+
+/*Instead of normal paragraphs for the country names, Use buttons 
+  ie. if the paragraphs did not work with the Youtube effect
+  Add the Youtube glow effect to it*/
+
+.countries{
+  font-size: 40px;
+  color: #d7d8d3;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.country1,
+.country2{
+  position: relative;
+  background-color: var(--black-bg);
+  border: 4px ridge #0e0c0c;
+  padding: 12px 36px 5px;
+  border-radius: 9999px;
+  line-height: 0.7;
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+.country1 span,
+.country2 span{
+  position: relative;
+  z-index: 1;
+}
+
+/* The moving spotlight layer */
+:is(.country1, 
+.country2)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Radial gradient centered on the JS-updated coordinates */
+  background: radial-gradient(
+    circle 70px at var(--x, -100px) var(--y, -100px),
+    rgba(255, 255, 255, 0.22),
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none; /* Prevents the glow from blocking clicks */
+}
+
+/* Reveal the glow only while hovering */
+:is(.country1, 
+.country2):hover::before {
+  opacity: 1;
+}

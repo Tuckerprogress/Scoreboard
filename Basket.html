@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Basket.css">
+  <title>Basketball Project</title>
+</head>
+<body>
+  <div class="container">
+    <h1 class="score-board">SCOREBOARD</h1>
+
+    <div class="mini-container">  
+      <div class="teams">
+        <h2 class="team-a">TEAM A</h2>
+        <h2 class="team-b">TEAM B</h2>
+      </div>
+
+      <div class="scores">
+        <div id="team-a">
+         <h1 class="team-a-score js-score-a">0</h1>
+          <div class="team-a-buttons">
+            <button onclick="add1()">+1</button>
+            <button onclick="add2()">+2</button>
+            <button onclick="add3()">+3</button>
+          </div>
+        </div>
+
+        <div id="team-b">
+          <h1 class="team-b-score js-score-b">0</h1>
+            <div class="team-b-buttons">
+              <button onclick="adds1()">+1</button>
+              <button onclick="adds2()">+2</button>
+              <button onclick="adds3()">+3</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reset">
+          <button class="js-reset" onclick="reset()">
+            <span>RESET</span>
+          </button>
+        </div>
+        
+      <div class="countries">
+        <P class="country1 js-glow"> 
+          <span>AUSTRALIA</span>
+        </P>
+
+        <P class="country2 js-glow"> 
+          <span>NEW YORK</span>
+        </P>
+      </div>
+
+      </div>
+    </div>
+  </div>
+
+<script src="Basket.js"></script>
+</body>
+</html>
